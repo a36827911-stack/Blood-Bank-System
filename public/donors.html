@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Management - Blood Bank System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Blood Bank Management System</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="donors.html">Donors</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="requests.html">Requests</a>
+    </nav>
+  </header>
+  <main>
+    <section id="add-donor">
+      <h2>Add New Donor</h2>
+      <form id="donor-form">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+        
+        <label for="blood-type">Blood Type:</label>
+        <select id="blood-type" required>
+          <option value="">Select Blood Type</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+        </select>
+        
+        <label for="contact">Contact:</label>
+        <input type="text" id="contact" required>
+        
+        <button type="submit">Add Donor</button>
+      </form>
+    </section>
+    
+    <section id="donor-list">
+      <h2>Donor List</h2>
+      <table id="donors-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Blood Type</th>
+            <th>Contact</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Donors will be loaded here -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script src="donors.js"></script>
+</body>
+</html>

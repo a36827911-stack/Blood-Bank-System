@@ -1,0 +1,13 @@
+{
+  "name": "blood-bank-management",
+  "version": "1.0.0",
+  "description": "Simple blood bank management system for college assessment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.6.5"
+  }
+}

@@ -3,6 +3,15 @@ document.addEventListener('DOMContentLoaded', () => {
   
   const form = document.getElementById('inventory-form');
   form.addEventListener('submit', addInventory);
+  
+  // Logout functionality
+  const logoutBtn = document.getElementById('logout-btn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      await fetch('/logout', { method: 'POST' });
+      window.location.href = '/login';
+    });
+  }
 });
 
 async function loadInventory() {
@@ -77,5 +86,37 @@ async function deleteInventory(id) {
     } catch (error) {
       console.error('Error deleting inventory:', error);
     }
+  }
+}
+
+async function updateQuantity(id, currentQuantity) {
+  const newQuantity = prompt('Enter new quantity:', currentQuantity);
+  
+  if (newQuantity === null) return; // User cancelled
+  
+  const quantity = parseInt(newQuantity);
+  if (isNaN(quantity) || quantity < 0) {
+    alert('Please enter a valid quantity (0 or greater)');
+    return;
+  }
+  
+  try {
+    const response = await fetch(`/api/inventory/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ quantity })
+    });
+    
+    if (response.ok) {
+      loadInventory(); // Refresh the list
+    } else {
+      const error = await response.json();
+      alert('Error updating inventory: ' + (error.error || 'Unknown error'));
+    }
+  } catch (error) {
+    console.error('Error updating inventory:', error);
+    alert('Error updating inventory. Please try again.');
   }
 }

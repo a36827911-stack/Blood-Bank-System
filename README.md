@@ -1,14 +1,18 @@
 # Blood Bank Management System
 
-A simple web-based blood bank management system built with Node.js and MySQL for managing blood donors, inventory, and donation requests.
+A modern, visually appealing web-based blood bank management system built with Node.js, Express, and MySQL. Features authentication, role-based access control, and a responsive UI.
 
 ## Features
 
-- **Donor Management**: Add, view, update, and delete blood donor information
-- **Blood Inventory**: Track available blood types and quantities
-- **Donation Requests**: Manage blood donation requests
+- **User Authentication**: Secure login system with session management
+- **User Registration**: Create new accounts with password validation
+- **Role-Based Access**: Admin and user roles with different permissions
+- **Donor Management**: Add, view, and manage blood donor information (Admin only for deletions)
+- **Blood Inventory**: Track and manage available blood types and quantities (Admin only for modifications)
+- **Donation Requests**: Create and manage blood donation requests
+- **Dashboard**: Real-time statistics and overview
+- **Modern UI**: Beautiful, responsive design with gradients and animations
 - **RESTful API**: Express.js backend with MySQL database
-- **Responsive UI**: Clean and intuitive web interface
 
 ## Prerequisites
 
@@ -35,6 +39,7 @@ npm install
 This will install:
 - **Express.js** - Web framework
 - **mysql2** - MySQL database driver
+- **express-session** - Session management for authentication
 
 ### Step 3: Setup MySQL Database
 
@@ -49,6 +54,8 @@ This will install:
    mysql -u root -p blood_bank < db/schema.sql
    ```
    (Enter your MySQL password when prompted)
+
+   This will create the tables and insert a default admin user.
 
 ### Step 4: Configure Database Connection
 
@@ -87,26 +94,125 @@ Open your web browser and navigate to:
 http://localhost:3000
 ```
 
+You will be redirected to the login page. Use the following credentials:
+
+- **Username**: admin
+- **Password**: admin123
+
 ### Available Pages
 
-- **Home** (`/`) - Main dashboard
-- **Donors** (`/donors.html`) - Manage blood donors
-- **Inventory** (`/inventory.html`) - View blood inventory
-- **Requests** (`/requests.html`) - Manage donation requests
+- **Login** (`/login`) - User authentication
+- **Register** (`/register`) - Create new user account
+- **Dashboard** (`/`) - Main dashboard with statistics
+- **Donors** (`/donors`) - Manage blood donors
+- **Inventory** (`/inventory`) - View and manage blood inventory
+- **Requests** (`/requests`) - Manage donation requests
+
+## User Roles
+
+- **Admin**: Full access to all features including adding, editing, and deleting records
+- **User**: Can view records and create requests, but cannot modify or delete existing data
+
+## Registration & Security
+
+### Registration Requirements
+- **Username**: Minimum 3 characters, must be unique
+- **Password**: Minimum 6 characters
+- **Confirm Password**: Must match the password field
+
+### Validation Rules
+- Passwords are validated on both frontend and backend
+- Duplicate usernames are not allowed
+- All users are created with the 'user' role by default
+- Only admins can manage system-wide operations
+
+**Default Admin Account:**
+- Username: `admin`
+- Password: `admin123`
 
 ## API Endpoints
 
+### Authentication & User Management
+- `GET /login` - Display login page
+- `POST /login` - User login (requires username and password)
+- `GET /register` - Display registration page
+- `POST /register` - Create new user account (requires username, password, confirmPassword)
+- `POST /logout` - User logout (requires authentication)
+- `GET /api/user` - Get current user information (requires authentication)
+
+**Request/Response Examples:**
+
+**Register:**
+```json
+POST /register
+{
+  "username": "john_doe",
+  "password": "password123",
+  "confirmPassword": "password123"
+}
+
+Response (Success):
+{
+  "success": true,
+  "message": "Registration successful! Please log in."
+}
+
+Response (Error):
+{
+  "error": "Username already exists"
+}
+```
+
+**Login:**
+```json
+POST /login
+{
+  "username": "john_doe",
+  "password": "password123"
+}
+
+Response (Success):
+{
+  "success": true,
+  "role": "user"
+}
+
+Response (Error):
+{
+  "error": "Invalid credentials"
+}
+```
+
+**Get User Info:**
+```json
+GET /api/user
+Headers: Cookie: connect.sid=<session_id>
+
+Response:
+{
+  "id": 2,
+  "username": "john_doe",
+  "role": "user",
+  "created_at": "2026-04-27T10:30:00.000Z"
+}
+```
+
 ### Donors
 - `GET /api/donors` - Get all donors
-- `DELETE /api/donors/:id` - Delete a donor
+- `POST /api/donors` - Add new donor
+- `DELETE /api/donors/:id` - Delete a donor (Admin only)
 
 ### Blood Inventory
 - `GET /api/inventory` - Get all inventory records
-- `DELETE /api/inventory/:id` - Delete an inventory record
+- `POST /api/inventory` - Add inventory (Admin only)
+- `PUT /api/inventory/:id` - Update inventory (Admin only)
+- `DELETE /api/inventory/:id` - Delete an inventory record (Admin only)
 
 ### Donation Requests
 - `GET /api/requests` - Get all donation requests
-- `DELETE /api/requests/:id` - Delete a request
+- `POST /api/requests` - Create new request
+- `PUT /api/requests/:id` - Update request status (Admin only)
+- `DELETE /api/requests/:id` - Delete a request (Admin only)
 
 ## Stopping the Server
 

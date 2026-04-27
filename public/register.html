@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Blood Bank Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1>Blood Bank Management System</h1>
+    <form id="register-form">
+      <h2>Create Account</h2>
+      <label for="username">Username:</label>
+      <input type="text" id="username" placeholder="Choose a username" required minlength="3">
+      
+      <label for="password">Password:</label>
+      <input type="password" id="password" placeholder="Enter password (min 6 characters)" required minlength="6">
+      
+      <label for="confirm-password">Confirm Password:</label>
+      <input type="password" id="confirm-password" placeholder="Confirm your password" required>
+      
+      <button type="submit">Register</button>
+      <p id="error-message" style="color: red; display: none;"></p>
+      <p id="success-message" style="color: green; display: none;"></p>
+    </form>
+    <p>Already have an account? <a href="/login" style="color: #d32f2f; text-decoration: none; font-weight: bold;">Login here</a></p>
+  </div>
+  <script src="register.js"></script>
+</body>
+</html>

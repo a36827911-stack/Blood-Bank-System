@@ -3,6 +3,15 @@ document.addEventListener('DOMContentLoaded', () => {
   
   const form = document.getElementById('request-form');
   form.addEventListener('submit', addRequest);
+  
+  // Logout functionality
+  const logoutBtn = document.getElementById('logout-btn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      await fetch('/logout', { method: 'POST' });
+      window.location.href = '/login';
+    });
+  }
 });
 
 async function loadRequests() {
